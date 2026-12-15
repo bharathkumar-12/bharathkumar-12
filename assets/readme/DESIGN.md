@@ -85,7 +85,7 @@ see §9 for how to fetch them to regenerate. Because the text is outlined, the R
 
 | Asset family | What moves | Timing |
 | --- | --- | --- |
-| `hero` / `hero-compact` | Emblem: US → EU → APAC arcs hand over in turn with node pings and a brightening region label; core heartbeat; meridians rotate; tick ring turns. Panel: light travels the border; two glows drift; status dot pulses. | 9 s hand-over loop · 3 s heartbeat · 24 s meridians · 240 s ring · 18 s border light · 28/34 s glows |
+| `hero` / `compact/hero` | Emblem: US → EU → APAC arcs hand over in turn with node pings and a brightening region label; core heartbeat; meridians rotate; tick ring turns. Panel: light travels the border; two glows drift; status dot pulses. | 9 s hand-over loop · 3 s heartbeat · 24 s meridians · 240 s ring · 18 s border light · 28/34 s glows |
 | `divider` | A short light travels the hairline and pings each node as it passes | 10 s |
 | `heading-*` | Light travels the pill's border | 14 s |
 | `group-*` | Dot breathes | 4.5 s |
@@ -100,12 +100,13 @@ CSS animation in an `<img>` SVG starts when the image is first painted, so entra
 
 ## 6. Asset catalogue
 
-All files exist twice: `dark/<path>` and `light/<path>` (identical names). Sizes are per file.
+Themed assets exist twice, as `dark/<path>` and `light/<path>` (identical names). The two narrow-viewport variants live
+once, in `compact/` (a dark panel used for both colour schemes). Sizes are per file.
 
 | Path | Natural size | Kind | Notes |
 | --- | --- | --- | --- |
-| `hero.svg` | 840 × 360 | animated | Wide hero (≥ 1000 px viewports), ≈ 25 KB |
-| `hero-compact.svg` | 400 × 560 | animated | Narrow-viewport hero, emblem stacked under the text |
+| `hero.svg` | 840 × 360 | animated | Wide hero (viewports above 1000 px), ≈ 25 KB |
+| `compact/hero.svg` | 400 × 560 | animated | Narrow-viewport hero, emblem stacked above the text |
 | `divider.svg` | 840 × 28 | animated, transparent | Section separator, ≈ 2 KB |
 | `heading-why / stack / focus / work / activity.svg` | 252–428 × 48 | animated | Numbered section headings 01–05 |
 | `group-languages / architecture / tools.svg` | 162–285 × 32 | animated | Tech-stack sub-labels |
@@ -114,21 +115,25 @@ All files exist twice: `dark/<path>` and `light/<path>` (identical names). Sizes
 | `why-*.svg` ×6 | 408 × 108 | static | "Why work with me" cards, the original sentences |
 | `focus-*.svg` ×4 | 408 × 108 | static | "What I'm focused on right now" cards |
 | `tech/<name>.svg` ×20 | 96 × 110 | animated | Technology tiles (3–5 KB) |
-| `diagram.svg` / `diagram-compact.svg` | 840 × 322 / 400 × 548 | animated | Delivery map: Handoff → Build → Verify → Ship → Monitor, using only the README's own tools |
+| `diagram.svg` / `compact/diagram.svg` | 840 × 322 / 400 × 548 | animated | Delivery map: Handoff → Build → Verify → Ship → Monitor, using only the README's own tools |
 | `work/<project>.svg` ×6 | 408 × 402 | animated | Project cards with an embedded WebP preview, 32–52 KB |
 | `footer.svg` | 440 × 204 | animated | "Open to remote frontend contracts & full-time roles" |
 
-Totals: 57 assets × 2 themes = 114 SVGs, ≈ 1.2 MB in the repository. A visitor fetches one theme and one hero/diagram
-variant, so at most ≈ 0.6 MB of SVG.
+Totals: 55 assets × 2 themes + 2 compact = 112 SVGs, ≈ 1.16 MB in the repository. A visitor fetches one theme (and, on a
+phone, the two compact panels instead of the wide hero and diagram), so about 0.56 MB of SVG.
 
 ## 7. Dark, light and responsive behaviour
 
-* Every image is a `<picture>`: `prefers-color-scheme: dark` selects `dark/…`, everything else `light/…`.
-  This follows the **browser/OS** preference, which can differ from a GitHub theme chosen in GitHub's own settings;
-  that is why each asset keeps its own background and stays readable on either page colour.
-* `hero` and `diagram` have a compact variant, selected with `media="(max-width: 1000px)"` (the profile column is
-  narrower than the viewport). The other assets use fixed natural widths and **wrap**: cards two per row → one on a phone,
-  tiles three per row on a phone, stat cells and pills wrap the same way. Checked at 1280, 900 and 390 px.
+* Every image is a `<picture>`: `prefers-color-scheme: dark` selects `dark/…`, everything else `light/…`. On github.com
+  GitHub wraps each `<picture>` in its own `<themed-picture>` element (visible in the rendered HTML), which is how it
+  applies the theme chosen in GitHub's settings; in other Markdown viewers the browser's `prefers-color-scheme` decides.
+  Either way every asset paints its own background, so it stays readable on a page of the other colour.
+* `hero` and `diagram` have a compact variant for narrow screens, selected by the **width-only** query
+  `media="(max-width: 1000px)"` (a profile column is much narrower than the viewport). Narrow screens get the same dark
+  panel in both colour schemes: a single query mixing colour scheme and width ("dark and narrow") could be mis-evaluated
+  once GitHub rewrites colour-scheme queries, so no `<source>` combines the two.
+* The other assets use fixed natural widths and **wrap**: cards two per row → one on a phone, tiles three per row on a
+  phone, stat cells and pills wrap the same way. Checked in Chromium at 1280, 900, 768 and 390 px.
 * Fixed-size images carry a `width` and **no `height`**: when the column is narrower than the image (phones),
   `max-width: 100%` then scales the SVG proportionally. With an explicit `height` the SVG letterboxes and leaves blank
   bands above and below each card. The three fluid images (hero, divider, diagram) use `width="100%"`.

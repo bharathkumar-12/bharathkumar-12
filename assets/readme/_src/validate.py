@@ -22,6 +22,7 @@ root = os.path.abspath(sys.argv[1])
 original = sys.argv[2] if len(sys.argv) > 2 else None
 ASSETS = os.path.join(root, "assets", "readme")
 THEMES = ("dark", "light")
+FOLDERS = ("dark", "light", "compact")  # compact/: narrow-viewport variants (dark panel, both schemes)
 
 failures: list[str] = []
 notes: list[str] = []
@@ -44,8 +45,8 @@ ANIMATABLE = {"transform", "opacity", "stroke-dashoffset", "fill"}
 IGNORED_IN_KEYFRAMES = {"animation-timing-function"}
 BUDGET_KB = 60
 
-svgs: dict[str, dict[str, str]] = {t: {} for t in THEMES}
-for theme in THEMES:
+svgs: dict[str, dict[str, str]] = {t: {} for t in FOLDERS}
+for theme in FOLDERS:
     base = os.path.join(ASSETS, theme)
     for dirpath, _dirs, files in os.walk(base):
         for f in sorted(files):
@@ -58,13 +59,16 @@ for theme in THEMES:
 
 section("SVG inventory")
 names_dark, names_light = set(svgs["dark"]), set(svgs["light"])
-print(f"  dark: {len(names_dark)} files   light: {len(names_light)} files")
+print(f"  dark: {len(names_dark)} files   light: {len(names_light)} files   compact: {len(svgs['compact'])} files")
 if names_dark != names_light:
     fail(f"dark/light file sets differ: {sorted(names_dark ^ names_light)}")
+for need in ("hero.svg", "diagram.svg"):
+    if need not in svgs["compact"]:
+        fail(f"compact/{need} is missing")
 
 section("SVG safety, structure and accessibility")
 anim_files = 0
-for theme in THEMES:
+for theme in FOLDERS:
     for name, text in svgs[theme].items():
         tag = f"{theme}/{name}"
         try:
@@ -144,12 +148,13 @@ print(f"  {sum(len(v) for v in svgs.values())} files checked; {anim_files} conta
 
 section("Size report")
 rows = []
-for theme in THEMES:
+for theme in FOLDERS:
     for name, text in svgs[theme].items():
         rows.append((len(text.encode()), f"{theme}/{name}"))
 rows.sort(reverse=True)
 total = sum(r[0] for r in rows)
-print(f"  total {total/1024:.0f} KB over {len(rows)} files; per theme ≈ {total/2/1024:.0f} KB")
+per = {f: sum(len(t.encode()) for t in svgs[f].values()) / 1024 for f in FOLDERS}
+print(f"  total {total/1024:.0f} KB over {len(rows)} files (" + ", ".join(f"{f} {kb:.0f} KB" for f, kb in per.items()) + ")")
 for size, name in rows[:5]:
     print(f"  largest  {size/1024:5.1f} KB  {name}")
 for size, name in rows:
@@ -249,7 +254,7 @@ for s in scan.sources:
 empty_alt = [i.get("src") for i in scan.imgs if i.get("alt") == ""]
 print(f"  local files referenced: {len(local_refs)}; decorative (empty alt): {[os.path.basename(p) for p in sorted(set(empty_alt))]}")
 used = {p[len("assets/readme/"):] for p in local_refs if p.startswith("assets/readme/")}
-on_disk = {f"{t}/{n}" for t in THEMES for n in svgs[t]}
+on_disk = {f"{t}/{n}" for t in FOLDERS for n in svgs[t]}
 orphans = sorted(on_disk - used)
 if orphans:
     fail(f"assets not referenced by README: {orphans}")

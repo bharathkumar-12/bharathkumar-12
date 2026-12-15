@@ -7,8 +7,7 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (max-width: 1000px)" srcset="assets/readme/dark/hero-compact.svg">
-    <source media="(max-width: 1000px)" srcset="assets/readme/light/hero-compact.svg">
+    <source media="(max-width: 1000px)" srcset="assets/readme/compact/hero.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/hero.svg">
     <img src="assets/readme/light/hero.svg" alt="Bharath Kumar — Senior Frontend Engineer · 6+ Years · Remote-First · US / EU / APAC. Vue.js &amp; Nuxt.js Specialist. Building for Global Product Teams. Open to remote frontend contracts &amp; full-time roles." width="100%">
   </picture>
@@ -225,8 +224,7 @@ Specialized in <b>Vue.js &amp; Nuxt.js</b>, with a track record of measurable im
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark) and (max-width: 1000px)" srcset="assets/readme/dark/diagram-compact.svg">
-    <source media="(max-width: 1000px)" srcset="assets/readme/light/diagram-compact.svg">
+    <source media="(max-width: 1000px)" srcset="assets/readme/compact/diagram.svg">
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/diagram.svg">
     <img src="assets/readme/light/diagram.svg" alt="Delivery map showing end-to-end ownership in five stages: Handoff (Figma, Storybook), Build (Vue.js, Nuxt.js, Vite, Webpack), Verify (Jest, Cypress, Postman), Ship (Git, GitHub, GitHub Actions) and Monitor (Core Web Vitals: LCP, CLS, INP)." width="100%">
   </picture>

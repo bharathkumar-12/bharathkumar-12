@@ -2,7 +2,8 @@
 
 Usage:  python3 -I build.py OUT_DIR [--only hero,divider,...]
 
-Writes OUT_DIR/dark/*.svg and OUT_DIR/light/*.svg (identical file names).
+Writes OUT_DIR/dark/*.svg and OUT_DIR/light/*.svg (identical file names), plus
+OUT_DIR/compact/*.svg: the narrow-viewport variants (dark panel only, shared by both schemes).
 """
 from __future__ import annotations
 
@@ -52,7 +53,13 @@ def main(argv: list[str]) -> int:
         for name, fn in REGISTRY.items():
             if only and not any(name == o or name.startswith(o) for o in only):
                 continue
-            path = os.path.join(out, mode, name + ".svg")
+            if name.endswith("-compact"):
+                # narrow-viewport variants: a single dark panel, used for both colour schemes
+                if mode != "dark":
+                    continue
+                path = os.path.join(out, "compact", name[: -len("-compact")] + ".svg")
+            else:
+                path = os.path.join(out, mode, name + ".svg")
             os.makedirs(os.path.dirname(path), exist_ok=True)
             svg = fn(T)
             with open(path, "w", encoding="utf-8") as fh:

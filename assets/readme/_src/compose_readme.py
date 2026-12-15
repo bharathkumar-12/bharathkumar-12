@@ -32,8 +32,10 @@ def pic(name, alt, compact=None, fluid=False, indent="    "):
     w, h = size(name)
     src = []
     if compact:
-        src.append(f'<source media="(prefers-color-scheme: dark) and {COMPACT_MQ}" srcset="{BASE}/dark/{compact}.svg">')
-        src.append(f'<source media="{COMPACT_MQ}" srcset="{BASE}/light/{compact}.svg">')
+        # Narrow viewports get one dark panel for both colour schemes. The media query is deliberately width-only:
+        # GitHub wraps <picture> in <themed-picture>, which rewrites colour-scheme queries, and a query that mixes
+        # colour scheme and width could be mis-evaluated on desktop.
+        src.append(f'<source media="{COMPACT_MQ}" srcset="{BASE}/compact/{compact}.svg">')
     src.append(f'<source media="(prefers-color-scheme: dark)" srcset="{BASE}/dark/{name}.svg">')
     # width only: with an explicit height an SVG letterboxes (blank bands) once the column is narrower than the image
     dim = 'width="100%"' if fluid else f'width="{w}"'
@@ -69,7 +71,7 @@ add(
         "Bharath Kumar — Senior Frontend Engineer · 6+ Years · Remote-First · US / EU / APAC. "
         "Vue.js & Nuxt.js Specialist. Building for Global Product Teams. "
         "Open to remote frontend contracts & full-time roles.",
-        compact="hero-compact",
+        compact="hero",
         fluid=True,
         indent="  ",
     )
@@ -151,7 +153,7 @@ add(
         "diagram",
         "Delivery map showing end-to-end ownership in five stages: Handoff (Figma, Storybook), Build (Vue.js, Nuxt.js, Vite, Webpack), "
         "Verify (Jest, Cypress, Postman), Ship (Git, GitHub, GitHub Actions) and Monitor (Core Web Vitals: LCP, CLS, INP).",
-        compact="diagram-compact",
+        compact="diagram",
         fluid=True,
         indent="  ",
     )
