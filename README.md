@@ -364,6 +364,10 @@ A few projects from my portfolio. Each card links to its repository.
 </p>
 
 <p align="center">
+  <img src="https://raw.githubusercontent.com/bharathkumar-12/bharathkumar-12/main/github-metrics.svg" alt="GitHub metrics: contribution calendar, most used languages, activity and coding habits" width="100%">
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/dark/divider.svg">
     <img src="assets/readme/light/divider.svg" alt="" width="100%">

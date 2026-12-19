@@ -228,6 +228,14 @@ add(
     + widget(streak_dark.replace("&", "&amp;"), streak_light.replace("&", "&amp;"), "GitHub streak stats", ' height="165"')
     + "\n</p>\n"
 )
+# lowlighter/metrics: .github/workflows/metrics.yml commits github-metrics.svg to main (needs the METRICS_TOKEN secret).
+# Referenced by absolute URL because the file only exists after the workflow's first run.
+metrics_url = f"https://raw.githubusercontent.com/{U}/{U}/main/github-metrics.svg"
+add(
+    '<p align="center">\n'
+    f'  <img src="{metrics_url}" alt="GitHub metrics: contribution calendar, most used languages, activity and coding habits" width="100%">\n'
+    "</p>\n"
+)
 
 # -------------------------------------------------------------- footer ----
 add(DIVIDER)
